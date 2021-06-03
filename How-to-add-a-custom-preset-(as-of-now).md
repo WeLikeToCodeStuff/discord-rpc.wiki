@@ -1,4 +1,4 @@
-Currently to add a preset you have to modify the code. Here is an example:
+Currently to add a preset you have to modify the code. Here is an example for app.js:
 ```js
 app.get('/customurl', (req, res) => {
         assets.large_image = 'large image';
@@ -29,4 +29,68 @@ app.get('/customurl', (req, res) => {
     console.log('status set')
     res.sendStatus(200);
 });
+```
+And here is an example for views/index.ejs:
+```html
+<html>
+<head>
+<title>Custom discord status</title>
+<link rel = "icon" href = "https://cdn.discordapp.com/attachments/732587650799632456/828275450949140500/github_neon.png" type = "image/x-icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+<link href="https://neonthe.dev/drpc.css" rel="stylesheet">
+</head>
+<body>
+<div class = "clearfix">
+	<img src="https://cdn.discordapp.com/attachments/732587650799632456/828252843051057202/penguin_logo_neon_acolors.png" class="centerimg" style="width: 250px; height: 250;">
+	</div>
+<h1 class="center">Discord RPC</h1>
+&nbsp&nbsp<h2 class="marg">Presets</h2><br>
+&nbsp&nbsp<button class="btn" onclick="chillwav()">ChillWav Status</button>
+&nbsp&nbsp<button class="btn" onclick="customurl()">Custom Status</button>
+<br>
+<br>
+&nbsp&nbsp<h2 class = "marg">Custom</h2><br>
+<form action="/custom" method="post">
+&nbsp&nbsp<label for="ID" class="form-label">Client ID:</label><br>
+&nbsp&nbsp<input type="text" id="ID" name="ID" class="form-control"><br>
+&nbsp&nbsp<label for="fl" class="form-label">First line</label><br>
+&nbsp&nbsp<input type="text" id="fl" name="fl" class="form-control"><br><br>
+&nbsp&nbsp<label for="sl" class="form-label">Second line</label><br>
+&nbsp&nbsp<input type="text" id="sl" name="sl" class="form-control"><br><br>
+&nbsp&nbsp<label for="li" class="form-label">Large image</label><br>
+&nbsp&nbsp<input type="text" id="li" name="li" value="" class="form-control"><br><br>
+&nbsp&nbsp<label for="si" class="form-label">Small image</label><br>
+&nbsp&nbsp<input type="text" id="si" name="si" value="" class="form-control"><br><br>
+&nbsp&nbsp<label for="btncnt" class="form-label">Button Count</label><br>
+&nbsp&nbsp<input type="text" id="btncnt" name="btncnt" placeholder="0-2" class="form-control"><br><br>
+&nbsp&nbsp<label for="btnatxt" class="form-label">Button 1 Text</label><br>
+&nbsp&nbsp<input type="text" id="btnatxt" name="btnatxt" placeholder="" class="form-control"><br><br>
+&nbsp&nbsp<label for="btnatxt" class="form-label">Button 1 URL</label><br>
+&nbsp&nbsp<input type="text" id="btnaurl" name="btnaurl" placeholder="" class="form-control"><br><br>
+&nbsp&nbsp<label for="btnbtxt" class="form-label">Button 2 Text</label><br>
+&nbsp&nbsp<input type="text" id="btnbtxt" name="btnbtxt" placeholder="" class="form-control"><br><br>
+&nbsp&nbsp<label for="btnburl" class="form-label">Button 2 URL</label><br>
+&nbsp&nbsp<input type="text" id="btnburl" name="btnburl" placeholder="" class="form-control"><br><br>
+&nbsp&nbsp<input type="submit" value="Submit" class="btn">
+</form>
+<script>
+function chillwav() {
+  console.log('fetch sent - chillwav')
+  fetch('/chillwav')
+  alert('Status set to ChillWav.')
+}
+function customurl() {
+  console.log('fetch sent - custom')
+  fetch('/custom url')
+  alert('Status set to custom.')
+}
+</script>
+<footer>
+&copy; <span id="year"></span> NeonDevelopment, SkepSickomode
+<script>
+    document.getElementById("year").innerHTML = new Date().getFullYear();
+</script>
+</footer>
+</body>
+</html>
 ```

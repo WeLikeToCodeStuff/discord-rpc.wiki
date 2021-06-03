@@ -1,6 +1,6 @@
 Currently to add a preset you have to modify the code. Here is an example:
 ```js
-app.get('/chillwav', (req, res) => {
+app.get('/customurl', (req, res) => {
         assets.large_image = 'large image';
         //assets.small_image = 'small image';
         assets.large_text = 'Large icon hover text';
